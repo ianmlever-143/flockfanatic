@@ -37,9 +37,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Graduate&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --page:#F5F3FA; --card:#FFFFFF; --ink:#1B1433; --ink-soft:#4A4363; --ink-faint:#7D7795;
+  --page:#F5F3FA; --card:#FFFFFF; --ink:#1B1433; --ink-soft:#4A4363; --ink-faint:#6A6382;
   --line:#E3DEEF; --purple:#2B1A7A; --stage:#1F1260; --stage-2:#160B47; --purple-tint:#ECE8F8;
-  --gold:#C49A2C; --gold-deep:#9A7514; --gold-tint:#F8EFD8; --miss:#B4233B; --miss-tint:#FBE7EA;
+  --gold:#C49A2C; --gold-deep:#82620B; --gold-tint:#F8EFD8; --miss:#B4233B; --miss-tint:#FBE7EA;
   --shadow:0 1px 2px rgba(27,20,51,.06),0 8px 24px -12px rgba(27,20,51,.18);
   --f-display:'Graduate',Georgia,serif; --f-body:'Barlow',system-ui,sans-serif; --f-cond:'Barlow Condensed','Barlow',sans-serif;
 }
@@ -90,7 +90,7 @@ button.week-line.pick:hover{color:#fff;}
 .tab{flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:.5rem .4rem;cursor:pointer;text-align:center;color:var(--ink-soft);transition:border-color .15s,background .15s;}
 .tab b{display:block;font-family:var(--f-cond);font-weight:700;font-size:1.05rem;color:var(--ink);line-height:1.15;}
 .tab small{display:block;font-size:.74rem;font-weight:600;line-height:1.25;}
-.tab .st{display:block;font-family:var(--f-cond);font-weight:700;font-size:.82rem;margin-top:.15rem;color:var(--ink-faint);}
+.tab .st{display:block;font-family:var(--f-cond);font-weight:700;font-size:.82rem;margin-top:.15rem;color:var(--ink-faint);white-space:nowrap;}
 .tab.active{border-color:var(--purple);background:var(--purple-tint);}
 .tab.done .st{color:var(--purple);}
 .tab.score-tab b{color:var(--gold-deep);}
@@ -98,16 +98,19 @@ button.week-line.pick:hover{color:#fff;}
 .total-line b{font-family:var(--f-cond);font-size:1.15rem;color:var(--ink);}
 
 /* Stage + jersey */
-.stage{background:radial-gradient(120% 90% at 50% 0%,#33208F 0%,var(--stage) 55%,var(--stage-2) 100%);border-radius:22px;color:#fff;padding:1.2rem 1rem 1.1rem;text-align:center;position:relative;overflow:hidden;}
+.stage{background:radial-gradient(120% 90% at 50% 0%,#33208F 0%,var(--stage) 55%,var(--stage-2) 100%);border-radius:22px;color:#fff;padding:.85rem 1rem .75rem;text-align:center;position:relative;overflow:hidden;}
 .stage-top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:600;color:#CFC8F0;}
 .worth{flex-shrink:0;white-space:nowrap;font-family:var(--f-cond);font-weight:700;font-size:1rem;color:var(--stage);background:var(--gold);border-radius:50px;padding:.15rem .7rem;}
 #round-label{min-width:0;text-align:left;}
 #round-label .warn{display:block;margin-top:.15rem;font-size:.82rem;font-weight:500;font-style:italic;opacity:.85;text-transform:none;letter-spacing:0;}
 .worth.zero{background:#5A4E8C;color:#fff;}
-.jersey{width:min(260px,70vw);height:auto;display:block;margin:.4rem auto .2rem;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));}
+.worth.drop{animation:worthDrop .7s ease-out;}
+@keyframes worthDrop{0%{transform:scale(1.3);background:var(--miss);color:#fff;}60%{transform:scale(1);background:var(--miss);color:#fff;}100%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){.worth.drop{animation:none;}}
+.jersey{width:min(150px,42vw);height:auto;display:block;margin:.1rem auto .05rem;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));}
 .jersey .plate{font-family:var(--f-display);}
 .jersey .num{font-family:var(--f-display);}
-.years{font-family:var(--f-cond);font-weight:600;font-size:1.25rem;letter-spacing:.01em;}
+.years{font-family:var(--f-cond);font-weight:600;font-size:1.1rem;letter-spacing:.01em;}
 .years span{color:var(--gold);}
 .stitch-in{animation:stitch .6s ease-out both;}
 @keyframes stitch{from{opacity:0;letter-spacing:.6em}to{opacity:1;}}
@@ -115,15 +118,17 @@ button.week-line.pick:hover{color:#fff;}
 /* Scouting report */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-top:.9rem;}
 .report{padding:.35rem 0;}
-.hint{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;padding:.65rem 1rem;border-top:1px solid var(--line);}
+.hint{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;padding:.4rem .9rem;min-height:52px;border-top:1px solid var(--line);}
 .hint:first-child{border-top:none;}
 .hint .k{font-size:.8rem;font-weight:600;color:var(--ink-faint);}
 .hint .v{font-weight:600;font-size:1rem;color:var(--ink);}
-.hint .v.locked{color:var(--ink-faint);font-weight:500;letter-spacing:.06em;}
+.hint .k .ico{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:.3rem;color:var(--ink-faint);}
+.hint.is-locked .k{font-size:.95rem;color:var(--ink-soft);}
+.hint.is-locked .k .ico{color:var(--purple);}
 .hint.unused .v{color:var(--ink-soft);}
 .hint .tag{font-family:var(--f-cond);font-weight:700;font-size:.85rem;color:var(--ink-faint);}
 .hint .tag.used{color:var(--miss);}
-.reveal-btn{font-family:var(--f-cond);font-weight:700;font-size:.92rem;border:1.5px solid var(--purple);color:var(--purple);background:#fff;border-radius:50px;padding:.3rem .8rem;cursor:pointer;white-space:nowrap;}
+.reveal-btn{font-family:var(--f-cond);font-weight:700;font-size:.95rem;border:1.5px solid var(--purple);color:var(--purple);background:#fff;border-radius:50px;padding:0 1rem;min-height:40px;cursor:pointer;white-space:nowrap;}
 .reveal-btn:hover{background:var(--purple-tint);}
 .reveal-btn:disabled{border-color:var(--line);color:var(--ink-faint);cursor:not-allowed;background:#fff;}
 
@@ -138,7 +143,7 @@ button.week-line.pick:hover{color:#fff;}
 .guess-row{display:flex;gap:.5rem;}
 .text-input{flex:1;min-width:0;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:12px;font-family:var(--f-body);font-size:1rem;font-weight:600;color:var(--ink);background:#fff;outline:none;}
 .text-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-tint);}
-.suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);list-style:none;z-index:50;max-height:290px;overflow-y:auto;display:none;}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);list-style:none;z-index:50;max-height:min(270px,42vh);overflow-y:auto;display:none;}
 .suggest.open{display:block;}
 .suggest li{padding:.6rem .9rem;cursor:pointer;font-weight:600;border-top:1px solid #F1EEF7;}
 .suggest li:first-child{border-top:none;}
@@ -147,7 +152,8 @@ button.week-line.pick:hover{color:#fff;}
 .suggest li mark{background:none;color:var(--purple);}
 .misses{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem;}
 .misses li{background:var(--miss-tint);color:var(--miss);font-weight:600;font-size:.85rem;border-radius:50px;padding:.2rem .7rem;}
-.field-msg{min-height:1.3em;font-size:.86rem;font-weight:600;color:var(--miss);margin-top:.45rem;}
+.field-msg:empty{display:none;}
+.field-msg{min-height:0;font-size:.86rem;font-weight:600;color:var(--miss);margin-top:.45rem;}
 .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem 1.4rem;background:var(--purple);color:#fff;font-weight:700;font-size:.95rem;border:none;border-radius:12px;cursor:pointer;white-space:nowrap;}
 .btn:hover{background:#3A26A0;}
 .btn:disabled{opacity:.5;cursor:not-allowed;}
@@ -156,7 +162,7 @@ button.week-line.pick:hover{color:#fff;}
 .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);}
 .btn-ghost:hover{background:var(--purple-tint);}
 .btn-sm{padding:.5rem .9rem;font-size:.85rem;border-radius:10px;}
-.give-up{background:none;border:none;color:var(--ink-faint);font-weight:600;font-size:.82rem;text-decoration:underline;cursor:pointer;margin-top:.2rem;}
+.give-up{background:none;border:none;color:var(--ink-faint);font-weight:600;font-size:.86rem;text-decoration:underline;cursor:pointer;margin-top:.2rem;padding:.6rem .3rem;}
 
 /* College bonus */
 .bonus{padding:1rem;border:1.5px solid var(--gold);background:linear-gradient(var(--gold-tint),#fff 75%);}
@@ -200,7 +206,7 @@ button.week-line.pick:hover{color:#fff;}
 .mini{width:100%;border:1.5px solid var(--tier);background:var(--tier-tint);border-radius:14px;padding:.5rem .3rem;cursor:pointer;}
 .mini .lvl{font-size:.76rem;font-weight:600;color:var(--ink-soft);}
 .mini .p{font-family:var(--f-cond);font-weight:700;font-size:1.35rem;color:var(--tier);line-height:1.2;}
-.mini .nm{font-size:.72rem;font-weight:600;color:var(--ink);line-height:1.2;}
+.mini .nm{font-size:.72rem;font-weight:600;color:var(--ink);line-height:1.2;overflow-wrap:anywhere;}
 .final-actions{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem;}
 .countdown{text-align:center;margin-top:1rem;font-weight:600;color:var(--ink-soft);font-size:.92rem;}
 .countdown b{font-family:var(--f-cond);font-size:1.15rem;color:var(--ink);}
@@ -208,6 +214,71 @@ button.week-line.pick:hover{color:#fff;}
 .early-note .badge{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--gold-deep);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .early-note b{font-family:var(--f-cond);font-weight:700;font-size:1.1rem;display:block;}
 .early-note span{font-size:.9rem;color:var(--ink-soft);}
+
+/* Bonus thread */
+.pips{display:inline-flex;gap:.25rem;margin-left:.5rem;vertical-align:1px;}
+.pips i{width:9px;height:9px;border-radius:50%;background:var(--line);}
+.pips i.on{background:var(--purple);}
+.thread-teaser{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;width:100%;text-align:left;font-family:inherit;color:var(--ink);background:linear-gradient(180deg,var(--gold-tint),#F4DFA0);border:1.5px solid var(--gold);border-radius:12px;padding:.4rem .7rem;margin:0 0 .6rem;cursor:pointer;font-size:.88rem;line-height:1.3;}
+.thread-teaser:hover{border-color:var(--gold-deep);}
+.thread-teaser .tt-text b{font-weight:800;}
+.thread-teaser .tt-chips{display:flex;gap:.3rem;margin-left:auto;}
+.thread-teaser .tt-chip{font-family:var(--f-cond);font-weight:700;font-size:.82rem;background:#fff;border:1px solid var(--gold);color:var(--gold-deep);border-radius:50px;padding:0 .55rem;white-space:nowrap;}
+.thread-teaser .tt-chip.off{border-style:dashed;color:transparent;background:transparent;width:.8rem;height:.8rem;padding:0;overflow:hidden;align-self:center;border-radius:50%;}
+#thread-teaser:empty{display:none;}
+.t-top{display:flex;justify-content:center;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.t-hintbtn{margin-top:.7rem;}
+.tabs.six{gap:.3rem;}
+.tabs.six .tab{padding:.45rem .15rem;border-radius:12px;}
+.tabs.six .tab b{font-size:.98rem;}
+.tabs.six .tab .st{font-size:.74rem;white-space:nowrap;}
+.tabs.six .tab small{display:none;}
+.tabs.six .tab{min-width:0;padding:.5rem .2rem;}
+@media (max-width:440px){.tabs.six{gap:.22rem;}.tabs.six .tab{padding:.45rem .05rem;}.tabs.six .tab b{font-size:.84rem;letter-spacing:-.01em;}.tabs.six .tab .st{font-size:.7rem;}}
+@media (max-width:370px){.tabs.six .tab b{font-size:.78rem;}.tabs.six .tab .st{font-size:.66rem;}}
+.tab.thread-tab{background:linear-gradient(180deg,var(--gold-tint),#F4DFA0);border-color:var(--gold);box-shadow:0 1px 0 rgba(0,0,0,.04);}
+.tab.thread-tab b{color:var(--stage);}
+.tab.thread-tab .st,.tab.thread-tab.done .st{color:var(--gold-deep);}
+.tab.thread-tab.active{background:var(--gold);border-color:var(--gold-deep);}
+.tab.thread-tab.active .st{color:var(--stage);}
+.tab.thread-tab.locked{opacity:.92;}
+.t-lock{margin:1.1rem auto 0;max-width:420px;}
+.t-lock .t-prog{display:flex;justify-content:center;gap:.4rem;margin-bottom:.5rem;}
+.t-lock .t-prog i{width:34px;height:8px;border-radius:6px;background:var(--line);}
+.t-lock .t-prog i.on{background:var(--gold);}
+.t-lock .t-count{font-family:var(--f-cond);font-weight:700;font-size:1rem;color:var(--ink-soft);margin-bottom:.8rem;}
+.thread-card{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin-top:.9rem;padding:.85rem 1rem;border:1.5px solid var(--gold);background:linear-gradient(var(--gold-tint),#fff 85%);border-radius:18px;box-shadow:var(--shadow);cursor:pointer;font-family:inherit;color:var(--ink);}
+.thread-card:hover{border-color:var(--gold-deep);}
+.thread-card .tc-ico{font-size:1.7rem;line-height:1;flex-shrink:0;}
+.thread-card .tc-text{flex:1;min-width:0;display:flex;flex-direction:column;}
+.thread-card .tc-text b{font-family:var(--f-cond);font-weight:700;font-size:1.2rem;line-height:1.2;}
+.thread-card .tc-text span{font-size:.9rem;color:var(--ink-soft);font-weight:600;}
+.thread-card .tc-go{font-family:var(--f-cond);font-weight:700;font-size:.95rem;background:var(--gold);color:var(--stage);border-radius:50px;padding:.2rem .85rem;flex-shrink:0;}
+.thread{padding:1.3rem 1.1rem 1.2rem;text-align:center;}
+.t-badge{display:inline-block;font-family:var(--f-cond);font-weight:700;font-size:.92rem;background:var(--gold);color:var(--stage);border-radius:50px;padding:.1rem .8rem;}
+.thread h2{font-family:var(--f-cond);font-weight:700;font-size:1.75rem;line-height:1.15;margin-top:.55rem;}
+.thread .t-sub{font-size:.93rem;color:var(--ink-soft);max-width:42ch;margin:.4rem auto 0;}
+.t-players{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:1rem auto 0;max-width:420px;}
+.t-players li{display:flex;align-items:center;gap:.4rem;background:var(--purple-tint);border-radius:12px;padding:.45rem .5rem;text-align:left;font-weight:600;font-size:.82rem;line-height:1.2;}
+.t-players li span:last-child{min-width:0;overflow-wrap:anywhere;}
+.t-players li.wide{grid-column:1/-1;}
+.t-players .t-num{font-family:var(--f-display);font-size:.95rem;color:var(--purple);min-width:1.5rem;text-align:center;}
+.t-form{margin-top:1.1rem;text-align:left;}
+.t-form .guess-head{margin-bottom:.45rem;}
+.t-skip{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;}
+.t-hint{margin-top:.6rem;font-size:.92rem;font-weight:600;color:var(--gold-deep);text-align:center;}
+.t-win{margin-top:1.1rem;}
+.t-answer{font-size:1.12rem;font-weight:700;line-height:1.45;max-width:40ch;margin:.8rem auto 0;color:var(--ink);}
+.t-said{font-size:.88rem;color:var(--ink-soft);margin-top:.5rem;}
+.t-moments{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-top:1.1rem;text-align:left;}
+.t-moments li{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:.65rem .85rem;background:#fff;}
+.t-moments .m-top{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;}
+.t-moments .m-top b{font-family:var(--f-cond);font-weight:700;font-size:1.1rem;}
+.t-moments .m-top span{font-family:var(--f-cond);font-weight:700;font-size:.9rem;color:var(--gold-deep);white-space:nowrap;}
+.t-moments .m-game{font-size:.8rem;font-weight:600;color:var(--ink-faint);margin-bottom:.2rem;}
+.t-moments p{font-size:.92rem;color:var(--ink-soft);}
+.thread .cites{text-align:left;}
+.thread .final-actions{margin-top:1.1rem;}
 
 /* Leaderboard */
 .lb{padding:1rem 1.1rem;}
@@ -321,7 +392,8 @@ button.week-line.pick:hover{color:#fff;}
 <main class="wrap">
   <div class="archive-bar" id="archive-bar" hidden></div>
   <nav class="tabs" id="tabs" aria-label="Rounds"></nav>
-  <div class="total-line"><span id="total-label">Your points this week</span><span><b id="total-val">0</b> / <span id="total-max">500</span></span></div>
+  <div class="total-line"><span><span id="total-label">Your points this week</span><span class="pips" id="pips" aria-hidden="true"></span></span><span><b id="total-val">0</b> / <span id="total-max">500</span></span></div>
+  <div id="thread-teaser-wrap"></div>
   <button class="board-strip" id="board-strip" type="button"></button>
 
   <!-- ROUND -->
@@ -341,8 +413,6 @@ button.week-line.pick:hover{color:#fff;}
       <div class="years" id="years"></div>
     </div>
 
-    <div class="panel report" id="report" aria-live="polite"></div>
-
     <div class="panel guess" id="guess-box">
       <div class="guess-head">
         <label for="guess-input">Who wore it?</label>
@@ -350,7 +420,7 @@ button.week-line.pick:hover{color:#fff;}
       </div>
       <div class="combo">
         <div class="guess-row">
-          <input class="text-input" id="guess-input" type="text" autocomplete="off" spellcheck="false" placeholder="Start typing a Raven's name"
+          <input class="text-input" id="guess-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a name"
             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
           <button class="btn" id="guess-btn">Guess</button>
         </div>
@@ -366,7 +436,7 @@ button.week-line.pick:hover{color:#fff;}
       <p>Name his college for 25 extra points. One try.</p>
       <div class="combo">
         <div class="guess-row">
-          <input class="text-input" id="bonus-input" type="text" autocomplete="off" spellcheck="false" placeholder="Start typing a school"
+          <input class="text-input" id="bonus-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a school"
             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bonus-suggest" aria-label="His college">
           <button class="btn btn-gold" id="bonus-btn">Answer</button>
         </div>
@@ -378,15 +448,21 @@ button.week-line.pick:hover{color:#fff;}
 
     <div id="result-box" style="display:none">
       <div class="panel result" id="result"></div>
+      <div class="next-row" id="next-row"></div>
+    </div>
+
+    <div class="panel report" id="report" aria-live="polite"></div>
+
+    <div id="after-box" style="display:none">
       <div class="nudge" id="round-nudge"></div>
       <div class="panel facts" id="facts"></div>
-      <div class="next-row" id="next-row"></div>
     </div>
   </section>
 
   <!-- FINAL -->
   <section id="screen-final" style="display:none">
     <div class="panel final" id="final"></div>
+    <div id="thread-card"></div>
     <div class="nudge big" id="final-nudge"></div>
     <div class="early-note" id="early-note"></div>
     <div class="final-actions">
@@ -395,6 +471,11 @@ button.week-line.pick:hover{color:#fff;}
     <div class="countdown" id="countdown"></div>
     <div class="past-link" id="past-link"></div>
     <div class="panel lb" id="lb-final"></div>
+  </section>
+
+  <!-- BONUS THREAD (weeks that have one) -->
+  <section id="screen-thread" style="display:none">
+    <div class="panel thread" id="thread"></div>
   </section>
 </main>
 
@@ -411,6 +492,7 @@ button.week-line.pick:hover{color:#fff;}
       <li>Get him right, then name his college for 25 more.</li>
       <li>You get three guesses per player, and each miss costs 10. A correct guess is always worth at least 5.</li>
       <li>Join the leaderboard with Google, your email, or just a name. Your first finished game each week counts, and the all-time board adds up every week.</li>
+      <li>Some weeks end with a bonus thread: guess what connects all four Ravens. It's worth 50 bonus points (25 if you take the hint), shown with your score but not on the leaderboard, and nearly any sensible answer counts.</li>
       <li>Missed a week? Tap the week under the title to play past weeks for fun.</li>
     </ul>
     <div class="ladder" id="ladder"></div>
@@ -504,7 +586,7 @@ button.week-line.pick:hover{color:#fff;}
 
 <footer class="site-footer">
   <div class="made">Made by <b>Ian Lever</b></div>
-  <div class="tip">Like the game? Help keep the Old Bay flowing, hon.
+  <div class="tip" id="tip-block">Like the game? Help keep the Old Bay flowing, hon.
     <br><a class="btn btn-gold btn-sm" href="https://account.venmo.com/u/Ian-Lever" target="_blank" rel="noopener noreferrer">Treat me to some Old Bay</a>
   </div>
   <div class="fine">A fan-made game. Not affiliated with or endorsed by the Baltimore Ravens or the NFL. Player stats from <a href="https://www.pro-football-reference.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">Pro-Football-Reference.com</a>.</div>
@@ -534,6 +616,12 @@ const WEEKS = [
   "label": "Week 3",
   "opens": "2026-11-23T00:00:00-05:00",
   "data": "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"
+ },
+ {
+  "id": "w04",
+  "label": "Week 4",
+  "opens": "2026-11-30T00:00:00-05:00",
+  "data": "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"
  }
 ];
 const PLAYERS = ["A.J. Arcuri", "A.J. Ofodile", "A.Q. Shipley", "Aaron Adeoye", "Aaron Crawford", "Aaron Elling", "Aaron Mellette", "Aaron Pierce", "Adalius Thomas", "Adam Hernandez", "Adam Randall", "Adam Redmond", "Adam Terry", "Adedayo Odeleye", "Adisa Isaac", "Adrian Hamilton", "Aeneas Peebles", "Al-Hajj Shabazz", "Alan Ricard", "Albert Horsey", "Albert McClellan", "Alejandro Villanueva", "Alex Bannister", "Alex Bernstein", "Alex Collins", "Alex Lewis", "Alex Thompson", "Allen Reisner", "Alohi Gilman", "Alvin Jones", "Alvin Porter", "Amani Oruwariye", "Amon Gordon", "Andre Gurode", "Andre James", "Andre Smith", "Andrew Adams", "Andrew Donnal", "Andrew Vorhees", "Andy Isabella", "Anquan Boldin", "Anthony Allen", "Anthony Averett", "Anthony Brown", "Anthony Davis", "Anthony Kendall", "Anthony Levine", "Anthony Miller", "Anthony Mitchell", "Anthony Pleasant", "Anthony Poindexter", "Anthony Weaver", "Anthony Wright", "Antoine Cason", "Antoine Wesley", "Antonio Langham", "Antwan Barnes", "Anwar Phillips", "Ar'Darius Washington", "Arthur Brown", "Arthur Jones", "Arthur Maulet", "Asa Jackson", "Atiyyah Ellison", "Aubrayo Franklin", "Austin Howard", "Austin Reed", "B.J. Sams", "B.J. Ward", "Bailey Gaither", "Bam Bradley", "Bam Morris", "Bart Scott", "Basil Okoye", "Baylor Cupp", "Beau Brade", "Ben Bredeson", "Ben Cavil", "Ben Cleveland", "Ben Coates", "Ben Grubbs", "Ben Mason", "Ben Powers", "Benard Thomas", "Benjamin Watson", "Bennett Jackson", "Bennie Anderson", "Bennie Thompson", "Bernard Dafney", "Bernard Pierce", "Bernard Pollard", "Bernard Scott", "Bernardo Harris", "Bilhal Kone", "Billy Bajema", "Billy Cundiff", "Billy Davis", "Binjimen Victor", "Bobbie Williams", "Bobby Rainey", "Brad Jackson", "Bradley Bozeman", "Brandon Boykin", "Brandon Carr", "Brandon Copeland", "Brandon Knight", "Brandon Kublanow", "Brandon McKinney", "Brandon Stephens", "Brandon Stokley", "Brandon Williams", "Bravvion Roy", "Braxton Hoyett", "Brendon Ayanbadejo", "Brennen Beyer", "Brent Urban", "Breshad Perriman", "Brett Hundley", "Brian Kinchen", "Brian Rimpf", "Brian St. Pierre", "Broderick Washington", "Bronson Kaufusi", "Bryan Hall", "Bryan Mattison", "Bryan McCann", "Bryant McKinnie", "Bryn Renner", "Brynden Trawick", "Byron Marshall", "C.J. Mosley", "C.J. Ravenell", "Calais Campbell", "Calvin Wilkinson", "Calvin Williams", "Cam Jurgens", "Cameron Lee", "Cameron Nizialek", "Carl Davis", "Carl Jones", "Carl Lawson", "Carl Powell", "Carnell Lake", "Carrington Byndom", "Carson Vinson", "Carwell Gardner", "Cary Williams", "Casey Rabach", "Casey Walker", "Cassius Vaughn", "Cavellis Luckett", "Chad Slaughter", "Chad Williams", "Chandler Martin", "Chandler Rivers", "Charles Ali", "Charles Scarff", "Charlie Kolar", "Chase Ford", "Chauncey Rivers", "Chavis Williams", "Chester Taylor", "Chidobe Awuzie", "Chris Board", "Chris Canty", "Chris Carr", "Chris Carter", "Chris Chester", "Chris Givens", "Chris Greenwood", "Chris Harrison", "Chris Johnson", "Chris Lewis-Harris", "Chris Matthews", "Chris McAlister", "Chris Moore", "Chris Redman", "Chris Streveler", "Chris Ward", "Chris Westry", "Chris Wormley", "Christian LaCouture", "Christian Matthew", "Christian Ringo", "Christian Thompson", "Christo Bilukidi", "Christopher Ezeala", "Chuck Clark", "Chuck Evans", "Chuck Jacobs", "Chuma Edoga", "Chykie Brown", "Clarence Love", "Clarence Moore", "Cooper Rush", "Corey Bullock", "Corey Dowden", "Corey Fuller", "Corey Graham", "Corey Harris", "Corey Ivy", "Corey Mayfield", "Corey Sears", "Cornelius Johnson", "Cornell Brown", "Cortez Braham", "Cory Redding", "Cory Ross", "Courtney Upshaw", "Craig Powell", "Crockett Gillmore", "Cullen Finnerty", "Curtis Brown", "Cyrus Jones", "D.J. Fluker", "D.J. Jones", "Daelin Hayes", "Dale Carter", "Dale Hellestrae", "Dallas Clark", "Dalvin Cook", "Damarion Williams", "Dameon Hunter", "Damion Cook", "Dan Chisena", "Dan Cody", "Dan Footman", "Daniel Brown", "Daniel Faalele", "Daniel Wilcox", "Dannell Ellerbe", "Danny Gorrer", "Danny Kight", "Danny Pinter", "Danny Woodhead", "Daren Stone", "Darian Stewart", "Darius White", "Darnell Dinkins", "Darnell Sankey", "Darrell Simpson", "Darrell Williams", "Darren Perry", "Darren Waller", "Darrian Dalcourt", "Daryl Smith", "Daryl Worley", "Dave Zastudil", "David Hale", "David Nugent", "David Ojabo", "David Olajiga", "David Pittman", "David Reed", "David Sharpe", "David Tyree", "Davon Drew", "Davontae Harris", "Dawan Landry", "Daylon Mack", "Dayton Wade", "De'Anthony Thomas", "De'Lance Turner", "De'Ondre Wesley", "Deadrin Senat", "DeAndre Hopkins", "DeAndrew White", "DeAngelo Tyson", "Dedric Ward", "Deion Jennings", "Deion Sanders", "Del'Shawn Phillips", "Delvin Hughley", "Demarcus Robinson", "Demetrius Williams", "Dennis Haley", "Dennis Pitta", "Denzel Rice", "Denzel Williams", "Deonte Harty", "Deonte Thompson", "Derek Anderson", "Derek Wolfe", "DeRon Jenkins", "Derrick Alexander", "Derrick Henry", "Derrick Martin", "Derrick Mason", "Derrick Nelson", "DeSean Jackson", "DeShon Elliott", "Desmond Igbinosun", "Desmond King", "Devard Darling", "DeVier Posey", "Devin Duvernay", "Devin Gray", "Devin Leary", "Devon Kennard", "Devon Williams", "Devonta Freeman", "Devontez Walker", "Dexter Daniels", "Dez Bryant", "Diego Fagot", "Dion Wilson", "Dobson Collins", "Domata Peko Sr.", "Dominic DeLuca", "Dominique Franks", "Domonique Foxworth", "Donny Brady", "Dontay Demus", "Donte' Stallworth", "Dorian Brew", "Dre'Mont Jones", "Duane Starks", "Durham Smythe", "Dustin Vaughan", "Dwan Edwards", "Dwayne Missouri", "E.J. Ejiya", "Earl Thomas", "Earnest Byner", "Earnest Hunter", "Ed Dickson", "Ed Reed", "Eddie Britton", "Eddie Sutter", "Edgar Jones", "Edgerton Hartwell", "Edwin Mulitalo", "Eli Wolf", "Elijah Sarratt", "Elijah Tau-Tolliver", "Elliott Fortune", "Elliott Fry", "Elvis Dumervil", "Elvis Grbac", "Emanuel Cook", "Emery Jones Jr.", "Eric Green", "Eric Tomlinson", "Eric Turner", "Eric Weddle", "Eric Zeier", "Erik Williams", "Ernie Wheelwright", "Errict Rhett", "Ethan Brooks", "Ethan Burke", "Ethan Pocic", "Eugene Daniel", "Eugene Monroe", "Evan Oglesby", "Everett Lindsay", "Fabian Washington", "Fernando Smith", "Fish Smithson", "Fitzgerald Toussaint", "Floyd Turner", "Frank Hartley", "Frank Sanders", "Frank Wainright", "Frank Walker", "Gage Larvadain", "Gary Baxter", "Gary Stills", "Gavin Escobar", "Geno Stone", "Gerad Lichtenhan", "Germany Thompson", "Gerome Sapp", "Gino Gradkowski", "Greg DeLong", "Greg Mancz", "Greg Montgomery", "Greg Senat", "Griff Whalen", "Gus Edwards", "Hakeem Adeniji", "Haloti Ngata", "Harold Bishop", "Harold Morrow", "Harper LeBel", "Harry Swayne", "Haruki Nakamura", "Hayden Hurst", "Herman Arvie", "Howard Green", "Hroniss Grasu", "Ikechuku Ndukwe", "Iman Marshall", "Isaiah Likely", "Isaiah Mack", "Isaiah Washington", "Isaiah Williams", "Issac Booth", "J'Vonne Parker", "J.K. Dobbins", "J.R. Jenkins", "J.R. Johnson", "Ja'Kobi Lane", "Ja'Wuan James", "Jackson Porter", "Jacob Breeland", "Jacob Hummel", "Jacoby Jones", "Jacques Patrick", "Jadeveon Clowney", "Jaelon Acklin", "Jah Reid", "Jahmal Banks", "Jahquez Robinson", "Jake Guidone", "Jake Moody", "Jake Nordin", "Jake Rodgers", "Jake Verity", "Jaleel Scott", "Jalen Parmele", "Jalyn Armour-Davis", "Jamaine Winborne", "Jamal Lewis", "Jameel McClain", "Jamel White", "James Atkins", "James Crawford", "James Hurst", "James Ihedigbo", "James Jones", "James Murray", "James Proche", "James Roe", "James Trapp", "Jamie Sharper", "Jamon Johnson", "Janarion Grant", "Jared Gaither", "Jared Penning", "Jarell Broxton", "Jarret Johnson", "Jarrod Pughsley", "Jaryd Jones-Smith", "Jason Babin", "Jason Brookins", "Jason Brown", "Jason McKie", "Jason Phillips", "Jason Pierre-Paul", "Jason Thomas", "Javin Hunter", "Javorius Allen", "Jay Graham", "Jay Higgins", "Jaylen Hill", "Jaylinn Hawkins", "Jaylon Ferguson", "Jaylon Moore", "Jayron Kearse", "Jed DeVries", "Jeff Blackshear", "Jeff Blake", "Jeff Kopp", "Jeff Mitchell", "Jeff Ogden", "Jeremiah Moon", "Jeremy Butler", "Jeremy Lucien", "Jeremy Maclin", "Jeremy Ross", "Jeremy Zuttah", "Jermaine Eluemunor", "Jermaine Lewis", "Jermaine Whitehead", "Jeromy Miles", "Jerraud Powers", "Jerrol Williams", "Jerry Olsavsky", "Jihad Ward", "Jim Harbaugh", "Jim Leonhard", "Jim Nelson", "Jimmy Clausen", "Jimmy Smith", "Joe Evans", "Joe Fagnano", "Joe Flacco", "Joe Horn", "Joe Maese", "Joe Morgan", "Joe Nedney", "Joe Noteboom", "Joe Salave'a", "Joe Thomas", "John Beck", "John Brown", "John Crockett", "John Daka", "John Elmore", "John Hudson", "John Jenkins", "John Jones", "John Simon", "John Simpson", "John Urschel", "John Williams", "Johnny Townsend", "Jon Stark", "Jonathan Burrough", "Jonathan Ogden", "Jonathan Ward", "Jordan Lasley", "Jordan Mills", "Jordan Richards", "Jordan Stout", "Jordan Toles", "Josh Bynes", "Josh Cuevas", "Josh Johnson", "Josh Jones", "Josh Oliver", "Josh Ross", "Josh Tupou", "Josh Wells", "Josh Wilson", "Josh Woodrum", "Jovan Swann", "Jovaughn Gwyn", "Jumal Rolle", "Justice Hill", "Justin Armour", "Justin Bannan", "Justin Boren", "Justin Ellis", "Justin Forsett", "Justin Green", "Justin Harper", "Justin Houston", "Justin Madubuike", "Justin Tucker", "K'Von Wallace", "K.J. Gerard", "Kaare Vedvik", "Kaelin Clay", "Kai Caesar", "Kaimon Rucker", "Kaleb Johnson", "Kamalei Correa", "Kamar Aiken", "Kapron Lewis-Moore", "Kareem Robinson", "Kavell Conner", "Keaton Mitchell", "Kedon Slovis", "Keenan Reynolds", "Keith Fitzhugh", "Keith Goganious", "Keith Kirkwood", "Keith Washington", "Kelechi Osemele", "Kelle Sanders", "Kelley Washington", "Kelly Gregg", "Kelly Talavou", "Ken Hamlin", "Kendall Lamm", "Kendrick Lewis", "Kenji Bahar", "Kenneth Dixon", "Kenny Allen", "Kenny Bell", "Kenny Young", "Kenyan Drake", "Kenyon Cotton", "Kenyon Green", "Kenyon Hambrick", "Keondre Jackson", "Kevin Houser", "Kevin Johnson", "Kevin McDermott", "Kevin Toliver", "Kevin Zeitler", "Kevon Seymour", "Keydrick Vincent", "Keyon Martin", "Khalil Dorsey", "Kim Herring", "Kipp Vickers", "Kofi Amichia", "Konrad Reuland", "Kordell Stewart", "Kris Wilson", "Kristian Welch", "Kyle Arrington", "Kyle Boller", "Kyle Fuller (C)", "Kyle Fuller (CB)", "Kyle Hamilton", "Kyle Hergel", "Kyle Juszczyk", "Kyle Richardson", "Kyle Van Noy", "Kyler Fackrell", "L.J. Fort", "L.J. Smith", "Ladarius Webb Jr.", "LaJohntay Wester", "Laken Tomlinson", "Lamar Divens", "Lamar Jackson", "Lamar Louis", "Lamar Lyons", "Lamont Brightful", "LaQuan Williams", "Laquon Treadwell", "Lardarius Webb", "Larry Donnell", "Larry Fitzpatrick", "Larry Webster", "Latavius Murray", "Lawrence Guy", "Lawrence Smith", "Le'Ron McClain", "Lee Evans", "Lee Vickers", "Leland Taylor", "Leo Goeas", "Leon Searcy", "Leroy Hoard", "Lional Dalton", "Lorenzo Neal", "Lorenzo Taliaferro", "Lovett Purnell", "Lucas Scott", "Luke Bowanko", "Ma'ake Kemoeatu", "Malaesala Aumavae-Laulu", "Malaki Starks", "Malik Cunningham", "Malik Hamm", "Malik Harrison", "Marc Bulger", "Marcus Applefield", "Marcus Gilchrist", "Marcus Maxwell", "Marcus Nash", "Marcus Paschal", "Marcus Peters", "Marcus Robinson", "Marcus Smith", "Marcus Spears", "Marcus Williams", "Mario Ojemudia", "Mark Andrews", "Mark Clayton", "Mark Ingram", "Mark LeVoir", "Mark Thompson", "Marlon Brown", "Marlon Humphrey", "Marques Douglas", "Marqueston Huff", "Marquise Brown", "Marquise Robinson", "Marshal Yanda", "Martin Chase", "Matt Birk", "Matt Elam", "Matt Judon", "Matt Katula", "Matt Lawrence", "Matt Schaub", "Matt Skura", "Matt Stover", "Matt Willis", "Matthew Hibner", "Maurice Canady", "Maurquice Shakir", "Maxx Williams", "Mazzi Wilkins", "Melvin Gordon", "Michael Barrett", "Michael Campanaro", "Michael Crabtree", "Michael Dereus", "Michael Floyd", "Michael Huff", "Michael Jackson", "Michael McCrary", "Michael Oher", "Michael Onuoha", "Michael Pierce", "Mike Anderson", "Mike Caldwell", "Mike Collins", "Mike Croel", "Mike Davis", "Mike Flynn", "Mike Frederick", "Mike Green", "Mike Jordan", "Mike Kracalik", "Mike McAdoo", "Mike Rigerman", "Mike Smith", "Mike Solwold", "Mike Thomas", "Mike Wallace", "Miles Boykin", "Milton Wynn", "Moe Williams", "Morgan Cox", "Morgan Moses", "Musa Smith", "Nate Brooks", "Nate McCrary", "Nate Singleton", "Nate Wiggins", "Nelson Agholor", "Nicholas Grigsby", "Nick Boyle", "Nick Greisen", "Nick Keizer", "Nick Moore", "Nick Murphy", "Nick Samac", "Nick Vannett", "Nico Siragusa", "Nicolas Luchey", "Nigel Warrior", "O.J. Brigance", "Obafemi Ayanbadejo", "Octavian Smith", "Odafe Oweh", "Odell Beckham Jr.", "Olaivavega Ioane", "Omar Brown", "Oniel Cousins", "Orlando Bobo", "Orlando Brown Jr.", "Orlando Brown Sr.", "Otaro Alaka", "Otha Foster", "Ovie Mughelli", "Owen Daniels", "Owen Wright", "P.J. Daniels", "Parker Ehinger", "Pat Johnson", "Patrick Mekari", "Patrick Onwuasor", "Patrick Queen", "Patrick Ricard", "Patrick Scales", "Patrick Vahe", "Paul Frase", "Paul Kruger", "Paul Perkins", "Pedro Edison", "Pernell McPhee", "Peter Boulware", "Phil Savoy", "Phillip Supernaw", "Pierre Desir", "Prescott Burgess", "Priest Holmes", "Prince Miller", "Qadir Ismail", "Qadry Ismail", "Quentin Neujahr", "Quincy Adeboyejo", "Quinn Sypniewski", "R.J. Prince", "Raheem Mostert", "Ralph Staten", "Ramon Harewood", "Randall Cunningham", "Randin Crecelius", "Randy Allen", "Randy Baldwin", "Randy Hymes", "Rashaan Melvin", "Rasheen Ali", "Rashod Bateman", "Ray Ethridge", "Ray Lewis", "Ray Lucas", "Ray Rice", "Raymond Perryman", "Raymond Walls", "Rayshad Nichols", "Rayshaun Benny", "Rayshawn Jenkins", "Reggie Waddell", "Reginald McKenzie", "Rhys Lloyd", "Richard Gordon", "Rick Lyle", "Ricky Ortiz", "Ricky Person", "Ricky Wagner", "Ricky Williams", "Riddick Parker", "Riley Sharp", "Rob Burnett", "Rob Robertson", "Robb Butler", "Robert Bailey", "Robert Griffin III", "Robert Jackson", "Robert James", "Robert Longerbeam", "Robert McCune", "Robert Nelson", "Robert Tate", "Robertson Daniel", "Rock Ya-Sin", "Rod Woodson", "Roderick Green", "Roger Rosengarten", "Ron Johnson", "Ronald Darby", "Rondell Jones", "Ronnie Prude", "Ronnie Stanley", "Roosevelt Potts", "Roquan Smith", "Roubbens Joseph", "Ryan Collins", "Ryan Eckley", "Ryan Jensen", "Ryan Mallett", "Ryan Taylor", "Ryan Yarborough", "Sale Isaia", "Sam Adams", "Sam Brown", "Sam Gash", "Sam Koch", "Sam Mustipher", "Samari Rolle", "Sammy Watkins", "Sammy Williams", "Sanoussi Kane", "Scott Kooistra", "Scott Mitchell", "Scott Otis", "Scotty Washington", "Sean Considine", "Sean Modster", "Sean Pollard", "Sean Ryan", "Sedric Clark", "Sergio Kindle", "Seth Roberts", "Shane Ray", "Shannon Sharpe", "Shannon Taylor", "Shareece Wright", "Shaun Draughn", "Shawn Byrdsong", "Shayne Graham", "Sheldon Price", "Shemar Bridges", "Siaosi Mariner", "Silas Stewart", "Skylar Thompson", "Slade Bolden", "Spencer Folau", "Stanley Jean-Baptiste", "Stephane Nembot", "Stephen Houston", "Steve Everitt", "Steve McNair", "Steve Smith", "Steven Hauschka", "Steven Johnson", "Steven Means", "Steven Moore", "Steven Sims", "Stevon Moore", "Stoney Case", "T.J. Houshmandzadeh", "T.J. Slaughter", "T.J. Tampa", "Tandon Doss", "Tarik Black", "Tashawn Manning", "Tavares Gooden", "Taven Bryan", "Tavius Robinson", "Tavon Young", "Teddye Buchanan", "Tellis Redmon", "Terrance Copper", "Terrance West", "Terrell Bonds", "Terrell Suggs", "Terrence Brooks", "Terrence Cody", "Terrence Magee", "Terry Allen", "Terry Jones", "Thad Lewis", "Thakarius Keyes", "Thatcher Szalay", "Thomas Graham Jr.", "Tim Goad", "Tim Johnson", "Tim White", "Tim Williams", "Timmy Jernigan", "Todd Bouman", "Todd Heap", "Tom Zbikowski", "Tommy Bohanon", "Tommy Knight", "Tommy Polley", "Tony Banks", "Tony Curtis", "Tony Jefferson", "Tony Jones", "Tony Moll", "Tony Pashos", "Tony Poljan", "Tony Siragusa", "Tony Vinson", "Torrey Smith", "Trace McSorley", "Tramain Jacobs", "Tramel Walthour", "Travis Jones", "Travis Taylor", "Tray Walker", "Trayvon Mullen", "Tre Swilling", "Tre'Davious White", "Trent Dilfer", "Trenton Simpson", "Trevin Wade", "Trevon Clark", "Trevon Coley", "Trevor Pryce", "Trey Botts", "Trey Hendrickson", "Troy Smith", "Trystan Colon-Castillo", "Ty Montgomery", "Ty Pezza", "Ty'Son Williams", "Tykeem Doss", "Tylan Wallace", "Tyler Ervin", "Tyler Huntley", "Tyler Linderbaum", "Tyler Loop", "Tyler Ott", "Tyre Phillips", "Tyrell Peters", "Tyrod Taylor", "Tyrus McCloud", "Tyus Bowser", "Ufomba Kamalu", "Vashone Adams", "Vince Biegel", "Vince Mayle", "Vinny Testaverde", "Vladimir Ducasse", "Vonta Leach", "Wade Richey", "Wally Richardson", "Wally Williams", "Will Davis", "Will Demps", "Will Hill", "Will Holden", "William Kwenkeu", "Willie Anderson", "Willie Gaston", "Willie Henry", "Willie Snead", "Willis McGahee", "Xavier Grimble", "Xavier Guillory", "Xavier Kelly", "Yamon Figurs", "Yannick Ngakoue", "Za'Darius Smith", "Zac Woodfin", "Zach Norton", "Zach Orr", "Zach Sieler", "Zaire Mitchell-Paden", "Zakoby McClain", "Zarnell Fitch", "Zay Flowers", "Zion Young"];
@@ -550,7 +638,7 @@ const QUIPS = {
   "Like Jamal Lewis going for 295 on the Browns. Just bowling people over.",
   "That's Ed Reed taking one back 107 yards in Philly. Untouchable.",
   "Ozzie's 1996 draft energy: two Hall of Famers in one first round.",
-  "Not bad for a running back, huh?"
+  "As Lamar put it: “Not bad for a running back, huh?”"
  ],
  "tailgate": [
   "Solid. Like a Sam Koch punt that dies at the 2-yard line.",
@@ -648,6 +736,7 @@ const ICONS = {
   wagon: I('<path d="M3 7h14l-1.5 7H4.5Z"/><circle cx="7" cy="18" r="2"/><circle cx="14" cy="18" r="2"/><path d="M17 9h3"/>'),
   disguise: I('<circle cx="7.5" cy="10" r="3"/><circle cx="16.5" cy="10" r="3"/><path d="M10.5 10h3M4.5 10H3M21 10h-1.5M8 16c2.5-1.5 5.5-1.5 8 0"/>'),
   share: I('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/>'),
+  lock: I('<rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
   cap: I('<path d="M2.5 9 12 4.5 21.5 9 12 13.5Z"/><path d="M6.5 11v4.5c1.5 1.4 3.5 2.1 5.5 2.1s4-.7 5.5-2.1V11"/><path d="M21.5 9v5"/>')
 };
 
@@ -663,7 +752,11 @@ const TIERS = [
     text: "Nice purple jersey. Shame about the black-and-gold socks. Head on back up I-70, pal." }
 ];
 const TIER_EMOJI = { bleeder: '🟪', tailgate: '🟨', bandwagon: '⬜', steelers: '⬛' };
-function getTier(pts){ for (const t of TIERS) if (pts >= t.min) return t; return TIERS[TIERS.length - 1]; }
+function getTier(pts){ for (const t of TIERS) if (pts >= t.min) return t; return TIERS[TIERS.length - 1]; }   // weekly title (average per Raven)
+// One Raven: any correct guess is at least a Ball Knower; 90+ is a True Flock Fanatic; a miss is a Steelers fan.
+// Works from points alone (a correct guess is always worth 5 or more), so saved scores and shares agree.
+const TIER_BY_KEY = Object.fromEntries(TIERS.map(t => [t.key, t]));
+function roundTier(pts){ return pts >= 90 ? TIER_BY_KEY.bleeder : pts > 0 ? TIER_BY_KEY.tailgate : TIER_BY_KEY.steelers; }
 
 // Quips: never one that names a player from this week's answers.
 const ANSWER_WORDS = WEEK.rounds.flatMap(r => [r.answer.toLowerCase(), r.nameplate.toLowerCase()]);
@@ -678,11 +771,13 @@ function quipFor(roundIdx, tierKey){
 // ── STATE (saved in this browser; synced to Firebase when signed in) ─────────
 // bonus: null (not reached) | 'pending' (answering) | 'hit' | 'miss' | 'skip'
 const freshRound = () => ({ hints: 0, guesses: [], solved: false, bonus: null, bonusGuess: null, done: false });
-let STATE = { rounds: Array.from({ length: N }, freshRound) };
-let view = 0;   // 0..N-1 = rounds, N = final score
+const freshThread = () => ({ guesses: [], hint: false, solved: false, done: false });   // the bonus thread (unscored)
+let STATE = { rounds: Array.from({ length: N }, freshRound), thread: freshThread() };
+let view = 0;   // 0..N-1 = rounds, N = final score, N+1 = bonus thread (weeks that have one)
 const LS_KEY = (PREVIEW ? 'ffpreview-' : 'flockfanatic-') + WEEK.id;
 const validState = s => !!(s && Array.isArray(s.rounds) && s.rounds.length === N && s.rounds.every(r => r && r.hints >= 0 && r.hints < LADDER.length));
 try { const s = JSON.parse(localStorage.getItem(LS_KEY)); if (validState(s)) STATE = s; } catch(e){}
+if (!STATE.thread) STATE.thread = freshThread();
 // Saves locally on every action; syncs to the server only when a round finishes (keeps database writes low).
 function persist(sync){ try { localStorage.setItem(LS_KEY, JSON.stringify(STATE)); } catch(e){} if (sync) hook('saveProgress'); }
 
@@ -743,10 +838,17 @@ function renderTabs(){
   const nav = $('tabs');
   let h = WEEK.rounds.map((r, i) => {
     const st = STATE.rounds[i], L = LEVELS[r.level];
-    const status = st.done ? `${points(st)} pts` : (st.hints || st.guesses.length ? 'In progress' : 'Play');
+    const status = st.done ? `${points(st)} pts` : (st.hints || st.guesses.length || st.solved ? 'Playing' : 'Play');
     return `<button class="tab${view === i ? ' active' : ''}${st.done ? ' done' : ''}" data-v="${i}" aria-current="${view === i}"><b>${L.name}</b><span class="st">${status}</span></button>`;
   }).join('');
+  if (TH){
+    const th = STATE.thread, open = allDone(), st = th.done ? (th.solved ? `+${threadPoints()}` : 'Revealed') : open ? 'Play' : 'Bonus';
+    h += `<button class="tab thread-tab${view === N + 1 ? ' active' : ''}${th.done ? ' done' : ''}${open ? '' : ' locked'}" data-v="${N + 1}" title="Bonus thread: guess what connects all ${NWORD} Ravens"><b>Thread</b><span class="st">${st}</span></button>`;
+  }
   if (allDone()) h += `<button class="tab score-tab${view === N ? ' active' : ''}" data-v="${N}"><b>Score</b><small>Your week</small><span class="st">${total()} pts</span></button>`;
+  $('pips').innerHTML = STATE.rounds.map(r => `<i class="${r.done ? 'on' : ''}"></i>`).join('');
+  renderTeaser();
+  nav.classList.toggle('six', !!(TH && allDone()));
   nav.innerHTML = h;
   nav.querySelectorAll('.tab').forEach(b => b.onclick = () => show(+b.dataset.v));
   $('total-val').textContent = total();
@@ -766,34 +868,37 @@ function renderRound(i){
   const pending = st.bonus === 'pending', open = !st.done && !st.solved;
   $('round-label').innerHTML = esc(L.name) + (L.sub ? `<span class="warn">${esc(L.sub)}</span>` : '');
   const w = $('worth');
+  const prevWorth = w.dataset.r === String(i) ? w.dataset.t : null;
   if (st.done){ w.textContent = `${points(st)} pts`; w.classList.toggle('zero', !st.solved); }
   else if (pending){ w.textContent = `${potential(st)} + bonus?`; w.classList.remove('zero'); }
   else { w.textContent = `Worth ${potential(st)}`; w.classList.remove('zero'); }
+  if (prevWorth && prevWorth !== w.textContent && !st.done){ w.classList.remove('drop'); void w.offsetWidth; w.classList.add('drop'); }
+  w.dataset.r = i; w.dataset.t = w.textContent;
   $('num').textContent = R.number;
   const named = st.done || st.solved, plate = $('plate'), len = R.nameplate.length;
   plate.textContent = named ? R.nameplate : '? ? ? ? ?';
-  plate.setAttribute('font-size', !named ? 21 : len > 9 ? 14 : len > 7 ? 16 : 21);
+  plate.dataset.base = !named ? 21 : len > 9 ? 14 : len > 7 ? 16 : 21;
   plate.setAttribute('letter-spacing', named && len > 9 ? 1 : 3);
+  fitPlate();
   $('jersey-title').textContent = named ? `${R.answer}, number ${R.number}` : `Mystery Raven, number ${R.number}`;
   $('years').innerHTML = `Ravens <span>${esc(R.years)}</span>`;
 
   // Scouting report
   $('report').innerHTML = hintsFor(R).map((h, k) => {
     const shown = k < st.hints, isNext = k === st.hints && open;
-    let right;
+    let right = '';
     if (shown) right = `<span class="tag used">−20</span>`;
-    else if (!open) right = `<span class="tag">Not used</span>`;
-    else right = `<button class="reveal-btn" data-k="${k}" ${isNext ? '' : 'disabled'} aria-label="Reveal ${h.label}, costs 20 points">Reveal −20</button>`;
-    const reveal = shown || st.done;
-    const val = reveal ? esc(hintValue(R, h.key)) : 'Locked';
-    return `<div class="hint${st.done && !shown ? ' unused' : ''}"><div><div class="k">${h.label}</div><div class="v${reveal ? '' : ' locked'}">${val}</div></div>${right}</div>`;
+    else if (open) right = `<button class="reveal-btn" data-k="${k}" ${isNext ? '' : 'disabled'} aria-label="Reveal ${h.label}, costs 20 points">Reveal −20</button>`;
+    const reveal = shown || st.solved || st.done;   // once he's named, show the clues he skipped
+    if (!reveal) return `<div class="hint is-locked"><div class="k"><span class="ico">${ICONS.lock}</span>${h.label}</div>${right}</div>`;
+    return `<div class="hint${!shown ? ' unused' : ''}"><div><div class="k">${h.label}</div><div class="v">${esc(hintValue(R, h.key))}</div></div>${right}</div>`;
   }).join('');
   $('report').querySelectorAll('.reveal-btn').forEach(b => b.onclick = () => revealHint(i));
 
   // Guess box → bonus box → result
   $('guess-box').style.display = open ? 'block' : 'none';
   $('bonus-box').style.display = pending ? 'block' : 'none';
-  $('result-box').style.display = st.done ? 'block' : 'none';
+  $('result-box').style.display = $('after-box').style.display = st.done ? 'block' : 'none';
   if (open){
     $('tries').innerHTML = Array.from({ length: MAX_TRIES }, (_, k) => `<span class="try-dot${k < misses(st) ? ' used' : ''}"></span>`).join('') + `<span>${MAX_TRIES - misses(st)} left</span>`;
     $('misses').innerHTML = st.guesses.map(g => `<li>Not ${esc(g)}</li>`).join('');
@@ -804,6 +909,14 @@ function renderRound(i){
   } else renderResult(i);
 }
 
+// Long names (HOUSHMANDZADEH) shrink to fit the nameplate.
+function fitPlate(){
+  const p = $('plate'), base = +p.dataset.base || 21;
+  p.setAttribute('font-size', base);
+  try { const w = p.getComputedTextLength(), max = 112; if (w > max) p.setAttribute('font-size', Math.max(7, base * max / w)); } catch(e){}
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { fitPlate(); } catch(e){} });
+
 function bonusLine(R, st){
   if (!st.solved) return '';
   if (st.bonus === 'hit')  return `<div class="bonus-line hit"><span class="ico">${ICONS.cap}</span>College bonus: ${esc(st.bonusGuess || R.college)}, +${BONUS}</div>`;
@@ -813,7 +926,7 @@ function bonusLine(R, st){
 }
 function renderResult(i){
   const R = WEEK.rounds[i], st = STATE.rounds[i];
-  const pts = points(st), t = getTier(pts);
+  const pts = points(st), t = roundTier(pts);
   const hintsTxt = st.hints === 0 ? 'no hints' : `${st.hints} hint${st.hints > 1 ? 's' : ''}`;
   const missTxt = misses(st) ? `, ${misses(st)} miss${misses(st) > 1 ? 'es' : ''}` : '';
   const line = st.solved ? `${esc(R.answer)}, with ${hintsTxt}${missTxt}.` : `It was ${esc(R.answer)}. He went to ${esc(collegeLabel(R))}.`;
@@ -825,10 +938,12 @@ function renderResult(i){
   $('facts').innerHTML = `<h3>${esc(R.answer)}, No. ${esc(R.number)}</h3><div class="statline">With the Ravens: ${esc(R.stats)}</div><ul>${R.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` +
     `<div class="cites">Learn more${R.cites.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)}</a>`).join('')}</div>`;
   const nextUndone = STATE.rounds.findIndex(r => !r.done);
+  const toThread = nextUndone < 0 && TH && !STATE.thread.done;
   $('next-row').innerHTML = nextUndone >= 0
     ? `<button class="btn" id="go-next">Next: ${LEVELS[WEEK.rounds[nextUndone].level].name} Raven</button>`
-    : `<button class="btn btn-gold" id="go-next">See my score</button>`;
-  $('go-next').onclick = () => show(nextUndone >= 0 ? nextUndone : N);
+    : toThread ? `<button class="btn btn-gold" id="go-next">Next: the bonus thread 🧵</button>`
+    : `<button class="btn btn-gold" id="go-next">See my final score</button>`;
+  $('go-next').onclick = () => show(nextUndone >= 0 ? nextUndone : toThread ? N + 1 : N);
   $('plate').classList.remove('stitch-in'); void $('plate').getBBox; $('plate').classList.add('stitch-in');
 }
 
@@ -844,14 +959,25 @@ function finishRound(i){
   st.done = true; persist(true);
   track('round_complete', { round: WEEK.rounds[i].level, points: points(st), hints: st.hints, solved: st.solved, bonus: st.bonus || 'none' });
   renderTabs(); renderRound(i);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  bringUp(document.querySelector('#screen-round .stage'), 8, true);
   if (allDone()){ track('game_complete', { total_points: total() }); hook('onFinal'); }
 }
 function submitGuess(name){
   const i = view, st = STATE.rounds[i], R = WEEK.rounds[i];
   if (st.done || st.solved) return;
   const msg = $('field-msg');
-  const pick = PLAYERS.find(p => norm(p) === norm(name));
+  const q = norm(name);
+  let pick = PLAYERS.find(p => norm(p) === q);
+  if (!pick && q.length >= 3){   // a last name (or part of a name) is fine when only one Raven fits
+    const m = PLAYERS.filter(p => (' ' + norm(p) + ' ').includes(' ' + q + ' '));
+    if (m.length === 1) pick = m[0];
+    else if (m.length > 1){ msg.textContent = `${m.length} Ravens match "${name.trim()}". Tap one in the list.`; guessCombo.open(); return; }
+  }
+  if (!pick && q.length >= 2){   // a partial name: fine if it points to one Raven, otherwise ask them to pick
+    const m = searchIn(P_INDEX, name, true, 50);
+    if (m.length === 1) pick = m[0];
+    else if (m.length > 1){ msg.textContent = `${m.length >= 50 ? 'Lots of' : m.length} Ravens match "${name.trim()}". Tap one in the list.`; guessCombo.open(); return; }
+  }
   if (!pick){ msg.textContent = name.trim() ? "Pick a player from the list — every Raven since 1996 is in there." : 'Type a name first.'; return; }
   if (st.guesses.includes(pick)){ msg.textContent = `You already tried ${pick}.`; return; }
   st.guesses.push(pick);
@@ -875,8 +1001,12 @@ function findCollege(text){
 function submitBonus(text){
   const i = view, st = STATE.rounds[i], R = WEEK.rounds[i];
   if (st.bonus !== 'pending') return;
-  const pick = findCollege(text);
-  if (!pick){ $('bonus-msg').textContent = text.trim() ? 'Pick a school from the list.' : 'Type a school first.'; return; }
+  let pick = findCollege(text);
+  if (!pick){
+    const m = text.trim() ? searchIn(C_INDEX, text, false, 50) : [];
+    if (m.length === 1) pick = m[0];
+    else { $('bonus-msg').textContent = !text.trim() ? 'Type a school first.' : m.length ? `${m.length >= 50 ? 'Lots of' : m.length} schools match. Tap one in the list. You get one try.` : 'Pick a school from the list.'; if (m.length) bonusCombo.open(); return; }
+  }
   st.bonusGuess = pick.n;
   st.bonus = schoolsOf(R).some(c => norm(c) === norm(pick.n)) ? 'hit' : 'miss';
   $('bonus-input').value = ''; bonusCombo.close();
@@ -896,40 +1026,49 @@ $('give-up').onclick = () => {
 // ── TYPE-AHEAD (players for the guess, schools for the bonus) ──────────────
 const P_INDEX = PLAYERS.map(p => ({ v: p, keys: [norm(p)] }));
 const C_INDEX = COLLEGES.map(c => ({ v: c, keys: [c.n, ...(c.aka || [])].map(norm) }));
-function searchIn(index, q){
+function searchIn(index, q, lastFirst, max = 6){
   q = norm(q); if (q.length < 2) return [];
-  const starts = [], words = [];
+  const tiers = [[], [], []];
   for (const x of index){
-    if (x.keys.some(k => k.startsWith(q))) starts.push(x.v);
-    else if (x.keys.some(k => k.split(' ').some(w => w.startsWith(q)) || (q.includes(' ') && k.includes(q)))) words.push(x.v);
+    if (lastFirst && !q.includes(' ') && x.keys.some(k => k.split(' ').pop().startsWith(q))) tiers[0].push(x.v);   // last names first
+    else if (x.keys.some(k => k.startsWith(q))) tiers[1].push(x.v);
+    else if (x.keys.some(k => k.split(' ').some(w => w.startsWith(q)) || (q.includes(' ') && k.includes(q)))) tiers[2].push(x.v);
   }
-  return starts.concat(words).slice(0, 8);
+  return tiers.flat().slice(0, max);
 }
 function hl(p, q){
   const n = p.toLowerCase(), k = n.indexOf(q.toLowerCase().trim());
   if (k < 0 || !q.trim()) return esc(p);
   return esc(p.slice(0, k)) + '<mark>' + esc(p.slice(k, k + q.trim().length)) + '</mark>' + esc(p.slice(k + q.trim().length));
 }
-function makeCombo({ input, list, search, label, tried, onPick, onType }){
+function makeCombo({ input, list, search, label, tried, onPick, onType, panel }){
+  // Nothing is pre-selected: Enter or the button only commits a suggestion when it's the only one, it matches
+  // what was typed exactly, or the player picked it (tap or arrow keys). Otherwise the typed text goes through.
   let sugg = [], sIdx = -1;
   const t = () => (tried ? tried() : []);
-  function close(){ list.classList.remove('open'); input.setAttribute('aria-expanded', 'false'); sugg = []; sIdx = -1; }
+  function mark(){
+    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('on', k === sIdx));
+    if (sIdx >= 0) input.setAttribute('aria-activedescendant', `${list.id}-${sIdx}`); else input.removeAttribute('aria-activedescendant');
+  }
+  function close(){ list.classList.remove('open'); input.setAttribute('aria-expanded', 'false'); sugg = []; sIdx = -1; mark(); }
   function open(){
-    const q = input.value; sugg = search(q); sIdx = sugg.length ? 0 : -1;
+    const q = input.value; sugg = search(q); sIdx = sugg.length === 1 ? 0 : -1;
     if (!sugg.length){ close(); return; }
-    list.innerHTML = sugg.map((s, k) => `<li role="option" id="${list.id}-${k}" data-k="${k}" class="${k === sIdx ? 'on' : ''}${t().includes(label(s)) ? ' tried' : ''}">${hl(label(s), q)}</li>`).join('');
-    list.classList.add('open'); input.setAttribute('aria-expanded', 'true');
-    input.setAttribute('aria-activedescendant', `${list.id}-${sIdx}`);
+    list.innerHTML = sugg.map((s, k) => `<li role="option" id="${list.id}-${k}" data-k="${k}" class="${t().includes(label(s)) ? 'tried' : ''}">${hl(label(s), q)}</li>`).join('');
+    list.classList.add('open'); input.setAttribute('aria-expanded', 'true'); mark();
     list.querySelectorAll('li').forEach(li => li.onmousedown = e => { e.preventDefault(); const v = label(sugg[+li.dataset.k]); if (!t().includes(v)) onPick(v); });
   }
   function move(d){
     if (!sugg.length) return;
-    sIdx = (sIdx + d + sugg.length) % sugg.length;
-    list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('on', k === sIdx));
-    input.setAttribute('aria-activedescendant', `${list.id}-${sIdx}`);
+    sIdx = sIdx < 0 ? (d > 0 ? 0 : sugg.length - 1) : (sIdx + d + sugg.length) % sugg.length;
+    mark();
     const on = list.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest' });
   }
-  const current = () => (sIdx >= 0 && sugg.length ? label(sugg[sIdx]) : input.value);
+  const current = () => {
+    if (sIdx >= 0 && sugg[sIdx]) return label(sugg[sIdx]);
+    const exact = sugg.find(s => norm(label(s)) === norm(input.value));
+    return exact ? label(exact) : input.value;
+  };
   input.addEventListener('input', () => { if (onType) onType(); open(); });
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
@@ -938,11 +1077,14 @@ function makeCombo({ input, list, search, label, tried, onPick, onType }){
     else if (e.key === 'Enter'){ e.preventDefault(); onPick(current()); }
   });
   input.addEventListener('blur', () => setTimeout(close, 120));
-  return { close, current };
+  // Phones: lift the box to the top of the screen so the suggestions have room above the keyboard.
+  if (panel && window.matchMedia && matchMedia('(pointer: coarse)').matches)
+    input.addEventListener('focus', () => setTimeout(() => bringUp(panel(), 6, true), 280));
+  return { close, current, open };
 }
-const guessCombo = makeCombo({ input: $('guess-input'), list: $('suggest'), search: q => searchIn(P_INDEX, q), label: p => p,
+const guessCombo = makeCombo({ input: $('guess-input'), list: $('suggest'), search: q => searchIn(P_INDEX, q, true), label: p => p, panel: () => $('guess-box'),
   tried: () => STATE.rounds[view].guesses, onPick: submitGuess, onType: () => { $('field-msg').textContent = ''; } });
-const bonusCombo = makeCombo({ input: $('bonus-input'), list: $('bonus-suggest'), search: q => searchIn(C_INDEX, q), label: c => c.n,
+const bonusCombo = makeCombo({ input: $('bonus-input'), list: $('bonus-suggest'), search: q => searchIn(C_INDEX, q), label: c => c.n, panel: () => $('bonus-box'),
   onPick: submitBonus, onType: () => { $('bonus-msg').textContent = ''; } });
 $('guess-btn').onclick = () => submitGuess(guessCombo.current());
 $('bonus-btn').onclick = () => submitBonus(bonusCombo.current());
@@ -954,7 +1096,7 @@ function renderFinal(){
     `<div class="final-week">${esc(WEEK.label)} results</div>` +
     `<div class="final-total">${tot}</div><div class="final-of">out of ${WEEK_MAX}</div>` +
     `<div class="final-tier" style="--tier:${t.color}">${t.name}</div><p class="final-text">${esc(t.text)}</p>` +
-    `<div class="mini-row">${WEEK.rounds.map((r, i) => { const st = STATE.rounds[i], rt = getTier(points(st));
+    `<div class="mini-row">${WEEK.rounds.map((r, i) => { const st = STATE.rounds[i], rt = roundTier(points(st));
       return `<button class="mini" data-v="${i}" style="--tier:${rt.color};--tier-tint:${rt.tint}"><div class="lvl">${LEVELS[r.level].name}</div><div class="p">${points(st)}</div><div class="nm">${esc(r.answer)}</div></button>`; }).join('')}</div>`;
   $('final').querySelectorAll('.mini').forEach(b => b.onclick = () => show(+b.dataset.v));
   renderEarlyNote(); renderBoards(); tickCountdown();
@@ -977,13 +1119,22 @@ function tickCountdown(){
 }
 setInterval(() => { if (view === N) tickCountdown(); }, 30000);
 
-function show(v){
+// Bring an element near the top of the screen, but only scroll up to it (never jump down on first load).
+function bringUp(el, pad = 8, downToo = false){
+  const y = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - pad));
+  if (scrollY > y + 4 || (downToo && y > scrollY + 4)) window.scrollTo({ top: y, behavior: 'smooth' });
+}
+function show(v, keepScroll){
   view = v;
   $('screen-round').style.display = v < N ? 'block' : 'none';
   $('screen-final').style.display = v === N ? 'block' : 'none';
+  $('screen-thread').style.display = v === N + 1 ? 'block' : 'none';
+  $('tip-block').style.display = v >= N ? '' : 'none';   // the tip jar waits until the rounds are done
   renderTabs();
-  if (v < N) renderRound(v); else renderFinal();
+  if (v < N) renderRound(v); else if (v === N){ renderFinal(); renderThreadCard(); } else renderThread();
+  renderStrip();
   renderNudges();
+  if (!keepScroll) bringUp(v < N ? document.querySelector('#screen-round .stage') : $('tabs'));
 }
 
 // ── MODALS ─────────────────────────────────────────────────────────────────
@@ -994,7 +1145,7 @@ document.querySelectorAll('.modal').forEach(m => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
 $('ladder').innerHTML = `<div><span>Number and years only</span><b>100</b></div><div><span>+ Draft clue</span><b>80</b></div><div><span>+ Other teams</span><b>60</b></div><div><span>+ Fun fact</span><b>40</b></div><div><span>Each wrong guess</span><b>−10</b></div><div><span>Bonus: name his college</span><b>+25</b></div>`;
-$('tier-rows').innerHTML = TIERS.map((t, k) => `<div class="tier-row" style="--tier:${t.color};--tier-tint:${t.tint}"><span class="badge"><span class="ico">${ICONS[t.icon]}</span></span><div><b>${t.name}</b><span>${k === TIERS.length - 1 ? 'Under 30 points' : (k === 0 ? '90 points or more' : `${t.min}–${TIERS[k - 1].min - 1} points`)}</span></div></div>`).join('');
+$('tier-rows').innerHTML = TIERS.map((t, k) => `<div class="tier-row" style="--tier:${t.color};--tier-tint:${t.tint}"><span class="badge"><span class="ico">${ICONS[t.icon]}</span></span><div><b>${t.name}</b><span>${['Round: 90+ points · Week: 90+ average', 'Round: any other correct guess · Week: 60–89 average', 'Week: 30–59 average', 'Round: missed him · Week: under 30 average'][k]}</span></div></div>`).join('');
 $('info-btn').onclick = () => openModal('info-modal');
 $('welcome-rules').onclick = () => { closeModal($('welcome-modal')); openModal('info-modal'); };
 try { if (!localStorage.getItem('ff-seen-rules')){ localStorage.setItem('ff-seen-rules', '1'); openModal('welcome-modal'); } } catch(e){}
@@ -1157,7 +1308,7 @@ function renderEarlyNote(){
 }
 function renderStrip(){
   const el = $('board-strip'), n = BOARD.players || BOARD.rows.length, top = BOARD.rows[0];
-  el.hidden = ARCHIVE; if (ARCHIVE) return;
+  el.hidden = ARCHIVE || view !== N; if (el.hidden) return;   // out of the way while playing; shown on the score page
   let text, go;
   if (!ACCOUNT){
     if (BOARD.loading) text = `<b>${esc(LIVE_META.label)} leaderboard</b> · loading…`;
@@ -1203,18 +1354,146 @@ function renderBoards(){
   });
 }
 
+// ── BONUS THREAD ────────────────────────────────────────────────────────────
+// One free-text question after the four rounds: what ties these Ravens together? Unscored (the leaderboard
+// only takes the four rounds). Answers are matched generously: any keyword or phrase from the week's
+// "accept" list counts, with a typo allowed in longer words.
+const TH = WEEK.thread || null, THREAD_TRIES = 3;
+function oneEdit(a, b){
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  const s = a.length < b.length ? a : b, l = a.length < b.length ? b : a;
+  return s.slice(i) === l.slice(i + 1);
+}
+function threadMatch(text, accept, ignore){
+  let t = ' ' + norm(text) + ' ';
+  for (const x of ignore || []) t = t.split(' ' + norm(x) + ' ').join(' ');   // e.g. "Ole Miss" isn't a miss
+  t = t.trim();
+  if (t.length < 3) return false;
+  const words = t.split(' ');
+  return accept.some(raw => {
+    const k = norm(raw);
+    if (!k) return false;
+    if (raw[0] === '=') return words.includes(k);   // "=miss": the whole word only (so not Mississippi)
+    if (k.includes(' ')) return (' ' + t + ' ').includes(' ' + k + ' ') || t.replace(/ /g, '').includes(k.replace(/ /g, ''));
+    return words.some(w => w.startsWith(k) || (k.length >= 5 && [k.length - 1, k.length, k.length + 1].some(L => w.length >= L && oneEdit(w.slice(0, L), k))));
+  });
+}
+function threadStatus(){ const th = STATE.thread; return !TH ? '' : th.done ? (th.solved ? 'solved' : 'missed') : 'open'; }
+const threadFull = () => (TH && TH.points) || 50, threadHalf = () => Math.round(threadFull() / 2);
+const threadWorth = () => STATE.thread.hint ? threadHalf() : threadFull();
+function threadPoints(){ return TH && STATE.thread.solved ? threadWorth() : 0; }   // unscored on the weekly board; shown here and in shares
+// A slim gold line under the tabs while playing: the bonus, plus one clue per Raven as he's named.
+function renderTeaser(){
+  const el = $('thread-teaser-wrap');
+  if (!TH || view >= N){ el.innerHTML = ''; return; }
+  const chips = WEEK.rounds.map((R, i) => { const m = TH.moments.find(m => m.player === R.answer);
+    return STATE.rounds[i].done && m ? `<span class="tt-chip" title="${esc(R.answer)}">${esc(m.year)}</span>` : `<span class="tt-chip off">?</span>`; }).join('');
+  el.innerHTML = `<button class="thread-teaser" id="thread-teaser" type="button" aria-label="Bonus thread: guess what connects all ${NWORD} Ravens"><span class="tt-text">🧵 <b>Bonus:</b> guess what connects all ${NWORD} Ravens.</span><span class="tt-chips">${chips}</span></button>`;
+  $('thread-teaser').onclick = () => show(N + 1);
+}
+function renderThreadCard(){
+  const el = $('thread-card');
+  if (!TH || !allDone()){ el.innerHTML = ''; return; }
+  const th = STATE.thread;
+  const line = th.done ? (th.solved ? `You pulled the thread. +${threadPoints()} bonus points.` : 'See what tied them together.') : `Guess what connects all ${NWORD} Ravens. Worth ${threadFull()} points.`;
+  el.innerHTML = `<button class="thread-card" type="button"><span class="tc-ico" aria-hidden="true">🧵</span><span class="tc-text"><b>Bonus thread</b><span>${line}</span></span><span class="tc-go">${th.done ? 'Review' : 'Play'}</span></button>`;
+  el.querySelector('button').onclick = () => show(N + 1);
+}
+function renderThread(){
+  const root = $('thread'), th = STATE.thread;
+  if (!TH){ show(N); return; }
+  if (!allDone()){
+    const got = STATE.rounds.filter(r => r.done).length, next = STATE.rounds.findIndex(r => !r.done);
+    root.innerHTML = `<span class="t-badge">🧵 Bonus thread</span><h2>One more question, after the ${NWORD}</h2>` +
+      `<p class="t-sub">Name all ${NWORD} Ravens first. Then you unlock a bonus: guess what connects all ${NWORD} Ravens. It's worth ${threadFull()} points (${threadHalf()} if you take the hint), and nearly any sensible answer counts.</p>` +
+      `<div class="t-lock"><div class="t-prog">${STATE.rounds.map(r => `<i class="${r.done ? 'on' : ''}"></i>`).join('')}</div>` +
+      `<div class="t-count">${got} of ${N} Ravens named</div><button class="btn btn-gold" id="thread-go">${got ? 'Back to the Ravens' : 'Start with the Ravens'}</button></div>`;
+    $('thread-go').onclick = () => show(next);
+    return;
+  }
+  const chips = WEEK.rounds.map(r => `<li${r.answer.length > 15 ? ' class="wide"' : ''}><span class="t-num">${esc(r.number)}</span><span>${esc(r.answer)}</span></li>`).join('');
+  const worthTxt = th.done ? '' : `<span class="worth" id="thread-worth" data-t="Worth ${threadWorth()}">Worth ${threadWorth()}</span>`;
+  let h = `<div class="t-top"><span class="t-badge">🧵 Bonus thread</span>${worthTxt}</div><h2>Guess what connects all ${NWORD} Ravens.</h2>` +
+    `<p class="t-sub">Say it your own way; nearly any sensible answer counts. Points go on top of your score; the weekly leaderboard stays on the four rounds.</p><ul class="t-players">${chips}</ul>`;
+  if (!th.done){
+    const left = THREAD_TRIES - th.guesses.length;
+    h += `<div class="t-form"><div class="guess-head"><label for="thread-input">Your answer</label><div class="tries">` +
+      Array.from({ length: THREAD_TRIES }, (_, k) => `<span class="try-dot${k < th.guesses.length ? ' used' : ''}"></span>`).join('') + `<span>${left} left</span></div></div>` +
+      `<div class="guess-row"><input class="text-input" id="thread-input" type="text" autocomplete="off" spellcheck="true" maxlength="140" placeholder="Type your guess"><button class="btn" id="thread-btn">Answer</button></div>` +
+      `<div class="field-msg" id="thread-msg" aria-live="polite"></div>` +
+      (th.guesses.length ? `<ul class="misses">${th.guesses.map(g => `<li>Not quite: ${esc(g)}</li>`).join('')}</ul>` : '') +
+      (th.hint ? `<div class="t-hint">Hint: ${esc(TH.hint)}</div>`
+        : TH.hint ? `<div style="text-align:center"><button class="btn btn-ghost btn-sm t-hintbtn" id="thread-hint" type="button">Need a hint? Half points (${threadHalf()})</button></div>` : '') +
+      `<div class="t-skip"><button class="give-up" id="thread-giveup" type="button">Show me the answer</button><button class="give-up" id="thread-skip" type="button">Skip to my final score</button></div></div>`;
+  } else {
+    const said = th.solved ? esc(th.guesses[th.guesses.length - 1]) : '';
+    h += `<div class="t-win"><div class="stamp" style="--tier:${th.solved ? 'var(--gold-deep)' : 'var(--purple)'};--tier-tint:${th.solved ? 'var(--gold-tint)' : 'var(--purple-tint)'}"><b>${th.solved ? 'You pulled the thread' : 'Here’s the thread'}</b></div>` +
+      (th.solved ? `<div class="result-pts">+${threadPoints()}<small>bonus points${th.hint ? ' (hint used)' : ''}</small></div>` : '') +
+      `<p class="t-answer">${esc(TH.answer)}</p>${said ? `<div class="t-said">You said: “${said}”</div>` : ''}</div>` +
+      `<ul class="t-moments">${TH.moments.map(m => `<li><div class="m-top"><b>${esc(m.player)}</b><span>${esc(m.year)}</span></div><div class="m-game">${esc(m.game)}</div><p>${esc(m.what)}</p></li>`).join('')}</ul>` +
+      (TH.footer ? `<p class="t-sub" style="margin-top:.9rem">${esc(TH.footer)}</p>` : '') +
+      `<div class="cites">Sources${TH.cites.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)}</a>`).join('')}</div>` +
+      `<div class="final-actions"><button class="btn btn-gold" id="thread-back">See my final score</button><button class="btn btn-ghost" id="thread-share"></button></div>`;
+  }
+  root.innerHTML = h;
+  const input = $('thread-input');
+  if (input){
+    const go = () => submitThread(input.value);
+    $('thread-btn').onclick = go;
+    input.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); go(); } };
+    $('thread-giveup').onclick = () => { if (confirm('Show the answer? You won’t earn the bonus points.')) finishThread(false); };
+    if ($('thread-hint')) $('thread-hint').onclick = takeThreadHint;
+    $('thread-skip').onclick = () => { track('thread_skip'); show(N); };
+    if (th.guesses.length || th.hint) input.focus();
+  } else {
+    $('thread-back').onclick = () => show(N);
+    const sh = $('thread-share'); sh.innerHTML = `<span class="ico">${ICONS.share}</span>Share my score`;
+    sh.onclick = e => shareScore(shareInfo(), e.currentTarget);
+  }
+}
+function takeThreadHint(){
+  const th = STATE.thread; if (th.done || th.hint || !TH.hint) return;
+  th.hint = true; persist(); track('thread_hint');
+  renderThread();
+  const w = $('thread-worth'); if (w){ w.classList.add('drop'); }
+}
+function submitThread(text){
+  const th = STATE.thread, msg = $('thread-msg');
+  if (th.done) return;
+  const t = text.trim();
+  if (norm(t).length < 3){ msg.textContent = 'Type a few words about what connects them.'; return; }
+  if (th.guesses.some(g => norm(g) === norm(t))){ msg.textContent = 'You already tried that one.'; return; }
+  th.guesses.push(t);
+  const hit = threadMatch(t, TH.accept, TH.ignore);
+  track('thread_guess', { hit, tries: th.guesses.length, hint: th.hint });
+  if (hit) finishThread(true);
+  else if (th.guesses.length >= THREAD_TRIES) finishThread(false);
+  else { persist(); renderThread(); }
+}
+function finishThread(solved){
+  const th = STATE.thread;
+  th.solved = solved; th.done = true; persist(true);
+  track('thread_complete', { solved, tries: th.guesses.length, hint: th.hint, points: threadPoints() });
+  renderTabs(); renderThread();
+  bringUp($('screen-thread'), 8, true);
+}
+
 // Share: a PNG score card plus a text message
 function shareInfo(){
-  return { weekId: WEEK.id, label: WEEK.label, totalPoints: total(), rounds: STATE.rounds.map(points), bonuses: STATE.rounds.map(r => r.bonus === 'hit'),
+  return { weekId: WEEK.id, label: WEEK.label, totalPoints: total(), rounds: STATE.rounds.map(points), bonuses: STATE.rounds.map(r => r.bonus === 'hit'), thread: threadStatus(), threadPts: threadPoints(),
     playedAt: !ARCHIVE && BOARD.entry && BOARD.playedAt ? BOARD.playedAt : new Date(), playerNo: !ARCHIVE && BOARD.entry ? BOARD.playerNo : null, rank: !ARCHIVE && BOARD.entry ? BOARD.rank : null, current: !ARCHIVE };
 }
 const SHORT = { easy: 'Easy', medium: 'Med', hard: 'Hard', expert: 'Expert' };
 function shareText(info){
   const n = info.rounds.length, t = getTier(info.totalPoints / n);
   const levels = n === N ? WEEK.rounds.map(r => SHORT[r.level]) : ['Easy', 'Med', 'Hard', 'Expert'].slice(0, n);
-  const row = levels.map((l, k) => `${TIER_EMOJI[getTier(info.rounds[k]).key]} ${l} ${info.rounds[k]}${info.bonuses && info.bonuses[k] ? '🎓' : ''}`).join('  ');
+  const row = levels.map((l, k) => `${TIER_EMOJI[roundTier(info.rounds[k]).key]} ${l} ${info.rounds[k]}${info.bonuses && info.bonuses[k] ? '🎓' : ''}`).join('  ');
   const brag = info.playerNo ? `Player #${info.playerNo} to finish${info.rank ? ` · ranked #${info.rank}` : ''}\n` : '';
-  return `Flock Fanatic · ${info.label}\n${info.totalPoints}/${n * ROUND_MAX} · ${t.name}\n${row}\n${brag}${info.current ? 'Can you beat me?' : 'Play this week’s Ravens:'} ${GAME_URL}`;
+  const thr = info.thread === 'solved' ? `🧵 Pulled the bonus thread${info.threadPts ? ` (+${info.threadPts})` : ''}\n` : info.thread === 'missed' ? '🧵 Stumped by the bonus thread\n' : '';
+  return `Flock Fanatic · ${info.label}\n${info.totalPoints}/${n * ROUND_MAX} · ${t.name}\n${row}\n${thr}${brag}${info.current ? 'Can you beat me?' : 'Play this week’s Ravens:'} ${GAME_URL}`;
 }
 function svgImg(svg, color, size){
   const src = svg.replace(/currentColor/g, color).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" `);
@@ -1236,16 +1515,18 @@ async function makeCard(info){
   x.font = '700 70px "Barlow Condensed", Arial, sans-serif'; x.fillStyle = '#C49A2C'; x.fillText(t.name, W / 2, 640);
   const labels = ['Easy', 'Medium', 'Hard', 'Expert'].slice(0, n), bw = n > 3 ? 222 : 250, gap = n > 3 ? 20 : 30, sx = W / 2 - (n * bw + (n - 1) * gap) / 2;
   for (let k = 0; k < n; k++){
-    const rt = getTier(info.rounds[k]), bx = sx + k * (bw + gap), by = 690;
+    const rt = roundTier(info.rounds[k]), bx = sx + k * (bw + gap), by = 690;
     rr(x, bx, by, bw, 150, 26); x.fillStyle = rt.tint; x.fill();
     const im = await svgImg(ICONS[rt.icon], rt.color, 44).catch(() => null); if (im) x.drawImage(im, bx + 22, by + 22, 44, 44);
     x.textAlign = 'right'; x.font = '600 28px Barlow, Arial, sans-serif'; x.fillStyle = '#4A4363'; x.fillText(labels[k], bx + bw - 24, by + 54);
     x.textAlign = 'center'; x.font = '700 64px "Barlow Condensed", Arial, sans-serif'; x.fillStyle = rt.color; x.fillText(String(info.rounds[k]), bx + bw / 2, by + 128);
   }
+  const th = info.thread === 'solved';
+  if (th){ rr(x, W / 2 - 215, 858, 430, 48, 24); x.fillStyle = '#C49A2C'; x.fill(); x.font = '700 30px "Barlow Condensed", Arial, sans-serif'; x.fillStyle = '#1F1260'; x.fillText(`🧵 Bonus thread +${info.threadPts || ''}`.trim(), W / 2, 892); }
   const brag = [info.playerNo ? `Player #${info.playerNo} to finish` : '', info.rank ? `Ranked #${info.rank}` : '', fmtDate(info.playedAt)].filter(Boolean).join('   ·   ');
-  x.font = '600 30px Barlow, Arial, sans-serif'; x.fillStyle = '#E8DFB8'; x.fillText(brag, W / 2, 905);
-  x.font = '700 40px "Barlow Condensed", Arial, sans-serif'; x.fillStyle = '#FFFFFF'; x.fillText(info.current ? 'Can you beat me?' : 'Play this week’s Ravens', W / 2, 975);
-  x.font = '500 26px Barlow, Arial, sans-serif'; x.fillStyle = '#A99FD6'; x.fillText('flockfanatic.com', W / 2, 1022);
+  x.font = '600 30px Barlow, Arial, sans-serif'; x.fillStyle = '#E8DFB8'; x.fillText(brag, W / 2, th ? 948 : 905);
+  x.font = '700 40px "Barlow Condensed", Arial, sans-serif'; x.fillStyle = '#FFFFFF'; x.fillText(info.current ? 'Can you beat me?' : 'Play this week’s Ravens', W / 2, th ? 1000 : 975);
+  x.font = '500 26px Barlow, Arial, sans-serif'; x.fillStyle = '#A99FD6'; x.fillText('flockfanatic.com', W / 2, th ? 1045 : 1022);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
 async function shareScore(info, btn){
@@ -1289,8 +1570,8 @@ window.FF_GAME = {
   GAME_ID, WEEK_ID: LIVE_META.id, ARCHIVE,
   OPEN_WEEKS: OPEN.map(w => ({ id: w.id, label: w.label })),
   getState: () => JSON.parse(JSON.stringify(STATE)),
-  applyState(s){ if (validState(s)){ STATE = s; try { localStorage.setItem(LS_KEY, JSON.stringify(STATE)); } catch(e){} show(allDone() && view === N ? N : view); } },
-  activity: s => (validState(s) ? s.rounds.reduce((a, r) => a + (r.done ? 100 : 0) + (r.solved ? 10 : 0) + r.hints + r.guesses.length, 0) : 0),
+  applyState(s){ if (validState(s)){ if (!s.thread) s.thread = freshThread(); STATE = s; try { localStorage.setItem(LS_KEY, JSON.stringify(STATE)); } catch(e){} show(allDone() && view === N ? N : view, true); } },
+  activity: s => (validState(s) ? s.rounds.reduce((a, r) => a + (r.done ? 100 : 0) + (r.solved ? 10 : 0) + r.hints + r.guesses.length, 0) + (s.thread ? (s.thread.done ? 5 : 0) + s.thread.guesses.length : 0) : 0),
   isDone: allDone,
   result: () => ({ totalPoints: total(), rounds: STATE.rounds.map(points), bonuses: STATE.rounds.map(r => r.bonus === 'hit') }),
   setAccount(a){ ACCOUNT = a; renderAccountBtn(); renderBoards(); },
@@ -1303,7 +1584,7 @@ window.FF_GAME = {
 // ── START ──────────────────────────────────────────────────────────────────
 renderAccountBtn();
 const firstOpen = STATE.rounds.findIndex(r => !r.done);
-show(firstOpen >= 0 ? firstOpen : N);
+show(firstOpen >= 0 ? firstOpen : (TH && !STATE.thread.done ? N + 1 : N));
 renderBoards();
 setTimeout(() => { if (!window.FFB && BOARD.loading){ BOARD = { loading: false, error: true, rows: [], entry: null }; renderBoards(); } }, 9000);
 </script>
