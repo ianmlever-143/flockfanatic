@@ -413,6 +413,8 @@ button.week-line.pick:hover{color:#fff;}
 .site-footer .made b{font-family:var(--f-cond);font-size:1rem;color:var(--ink);}
 .tip{margin:1rem auto .9rem;max-width:34ch;color:var(--ink-soft);font-weight:600;font-size:.92rem;}
 .tip .btn{margin-top:.55rem;}
+.contact{max-width:36ch;margin:0 auto;color:var(--ink-soft);font-size:.88rem;line-height:1.45;}
+.contact a{color:var(--purple);font-weight:700;}
 .fine{max-width:46ch;margin:1rem auto 0;font-size:.76rem;line-height:1.5;}
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,20px);background:var(--stage);color:#fff;padding:.7rem 1.2rem;border-radius:50px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:3000;max-width:calc(100% - 2rem);text-align:center;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
@@ -670,9 +672,10 @@ button.week-line.pick:hover{color:#fff;}
 
 <footer class="site-footer">
   <div class="made">Made by <b>Ian Lever</b></div>
-  <div class="tip" id="tip-block">Like the game? Help keep the Old Bay flowing, hon.
-    <br><a class="btn btn-gold btn-sm" href="https://account.venmo.com/u/Ian-Lever" target="_blank" rel="noopener noreferrer">Treat me to some Old Bay</a>
+  <div class="tip" id="tip-block">Like the game?
+    <br><a class="btn btn-gold btn-sm" href="https://account.venmo.com/u/Ian-Lever" target="_blank" rel="noopener noreferrer">Treat me to some Old Bay, hon!</a>
   </div>
+  <div class="contact">Want to <a href="mailto:ian.m.lever@gmail.com?subject=Flock%20Fanatic">reach out to the game creator</a> to give some feedback, suggest a Raven, or partner?</div>
   <div class="fine">A fan-made game. Not affiliated with or endorsed by the Baltimore Ravens or the NFL. Player stats from <a href="https://www.pro-football-reference.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">Pro-Football-Reference.com</a>.</div>
 </footer>
 
@@ -1222,7 +1225,6 @@ function show(v, keepScroll){
   $('screen-round').style.display = v < N ? 'block' : 'none';
   $('screen-final').style.display = v === N ? 'block' : 'none';
   $('screen-thread').style.display = v === N + 1 ? 'block' : 'none';
-  $('tip-block').style.display = v >= N ? '' : 'none';   // the tip jar waits until the rounds are done
   renderTabs();
   if (v < N) renderRound(v); else if (v === N){ renderFinal(); renderThreadCard(); } else renderThread();
   renderStrip();
